@@ -13,6 +13,13 @@ app.get('/', (req, res) => {
 
 app.post('/', emailController.sendEmail);
 
+app.get("/auth/google/callback", async (req, res) => {
+
+    const code = req.query.code;
+
+    console.log(code);
+
+});
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
